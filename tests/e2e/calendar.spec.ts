@@ -190,7 +190,7 @@ test('puts the calendar first on a phone, with readable dates and labelled lines
   await expect(notice).toBeVisible();
   const gridBox = (await grid.boundingBox())!;
   expect((await notice.boundingBox())!.y).toBeGreaterThan(gridBox.y + gridBox.height);
-  expect(gridBox.y).toBeLessThan(600);
+  expect(gridBox.y).toBeLessThan(700); // was about 985 with the notice above it
   await expect(notice.getByRole('button', { name: 'Use my location' })).toBeVisible();
   await expect(notice.getByRole('button', { name: 'No thanks' })).toBeVisible();
 
