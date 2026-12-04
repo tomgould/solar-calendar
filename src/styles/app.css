@@ -311,7 +311,8 @@ button.kit-nav__link[aria-expanded='true'] { background: var(--rule); }
 /* The small label that says which calendar a date is from */
 .day-kind { margin: 0; color: var(--muted); font: 600 var(--ui-small) / 1.3 var(--font-ui); }
 .day-greg .day-kind { margin-right: var(--space-1); }
-.day-greg { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin: var(--space-1) 0 var(--space-3); color: var(--muted); }
+.day-greg { margin: var(--space-1) 0 var(--space-3); color: var(--muted); }
+.day-greg .badge { margin-left: var(--space-2); }
 .badge { padding: 1px 10px; border-radius: 999px; background: var(--button-fill); color: var(--button-ink); font: 600 var(--ui-small) / 1.5 var(--font-ui); }
 .facts { display: grid; gap: var(--space-2); margin: 0; }
 .facts div { padding-top: var(--space-2); border-top: 1px solid var(--rule); }
