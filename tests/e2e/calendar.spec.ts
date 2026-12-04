@@ -181,6 +181,37 @@ test('shows public holidays and other packs’ festivals, chosen in the Festival
   await expect(page.locator('#month-festivals')).not.toContainText('St Andrew’s Day');
 });
 
+test('puts the calendar first on a phone, with readable dates and labelled lines', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('./?date=2026-01-23&names=old-norse');
+  const notice = page.locator('#location-notice');
+  const grid = page.locator('#month-view .grid');
+  // The first-visit notice comes after the month grid, not before it
+  await expect(notice).toBeVisible();
+  const gridBox = (await grid.boundingBox())!;
+  expect((await notice.boundingBox())!.y).toBeGreaterThan(gridBox.y + gridBox.height);
+  expect(gridBox.y).toBeLessThan(600);
+  await expect(notice.getByRole('button', { name: 'Use my location' })).toBeVisible();
+  await expect(notice.getByRole('button', { name: 'No thanks' })).toBeVisible();
+
+  // The Gregorian date in a cell is 14 px, and the month strip names the month
+  const fontSize = await page.locator('#grid-body .greg').nth(3).evaluate((element) => getComputedStyle(element).fontSize);
+  expect(fontSize).toBe('14px');
+  await expect(page.locator('#strip-caption')).toBeVisible();
+  await expect(page.locator('#strip-caption')).toContainText('Þorri');
+
+  // The day panel says which date is which
+  const sheet = page.locator('#day-panel');
+  await expect(sheet.locator('.day-head > div > .day-kind')).toHaveText('Solar date');
+  await expect(sheet.locator('.day-greg .day-kind')).toHaveText('Gregorian date');
+
+  // The page ends clear of the sheet
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  const footer = (await page.locator('.site-footer').boundingBox())!;
+  const sheetBox = (await sheet.boundingBox())!;
+  expect(footer.y + footer.height).toBeLessThanOrEqual(sheetBox.y + 1);
+});
+
 test('keeps the selected day in a sheet along the bottom on phones', async ({ page }) => {
   // Only the chosen names' festivals, so the month's list is short and known
   await page.addInitScript(() => {

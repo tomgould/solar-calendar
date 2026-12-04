@@ -93,6 +93,11 @@ export class MonthView {
       ? `The leap week, ${gregorianShort(first)} to ${gregorianShort(first + 6, true)}`
       : `Month ${date.month} of 13, ${gregorianShort(first)} to ${gregorianShort(first + 27, true)}`;
     this.renderStrip(date.year, date.month, today, pack);
+    const caption = this.root.querySelector<HTMLElement>('#strip-caption')!;
+    caption.lang = pack.lang;
+    caption.textContent = date.month === LEAP_WEEK
+      ? forDisplayFont(monthName(pack, date.month))
+      : `${date.month}: ${forDisplayFont(monthName(pack, date.month))}`;
 
     const eventsByDay = new Map<DayNumber, SkyEvent[]>();
     for (const event of events) eventsByDay.set(event.day, [...(eventsByDay.get(event.day) ?? []), event]);

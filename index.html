@@ -113,19 +113,11 @@
     <main id="main" class="kit-column is-loading">
       <p class="today-line" id="today-line"></p>
 
-      <!-- Asks once; the browser's own permission prompt only comes from the button -->
-      <section class="location-notice" id="location-notice" aria-labelledby="location-notice-title" hidden>
-        <h2 id="location-notice-title" class="notice-title">Sunrise and sunset where you are</h2>
-        <p>To show sunrise, sunset and hours of daylight, the calendar needs to know roughly where you are. Your location stays in this browser and is never sent anywhere. You can change or forget it at any time under Sunrise and sunset. <a href="./privacy">Privacy policy</a></p>
-        <div class="apps-row">
-          <button type="button" class="button button-strong" id="notice-use-location">Use my location</button>
-          <button type="button" class="button" id="notice-dismiss">No thanks</button>
-        </div>
-        <p class="status" id="notice-status" role="status"></p>
-      </section>
 
       <section id="month-view" class="month" aria-labelledby="month-title">
         <nav class="strip" aria-label="Months of this year"><ol id="month-strip"></ol></nav>
+        <!-- Phones only: names the selected month, which the numbers alone do not; the buttons already carry the names for screen readers -->
+        <p class="strip-caption" id="strip-caption" aria-hidden="true"></p>
         <div class="month-head">
           <div>
             <h1 id="month-title" class="month-name"><span id="month-name"></span> <span class="month-year" id="month-year"></span></h1>
@@ -220,6 +212,17 @@
             <tbody></tbody>
           </table>
         </div>
+      </section>
+
+      <!-- Below the calendar, so the calendar is what a new visitor sees first. Asks once; the browser's own permission prompt only comes from the button -->
+      <section class="location-notice" id="location-notice" aria-labelledby="location-notice-title" hidden>
+        <h2 id="location-notice-title" class="notice-title">Sunrise and sunset where you are</h2>
+        <p>To show sunrise, sunset and hours of daylight, the calendar needs to know roughly where you are. Your location stays in this browser and is never sent anywhere. You can change or forget it at any time under Sunrise and sunset. <a href="./privacy">Privacy policy</a></p>
+        <div class="apps-row">
+          <button type="button" class="button button-strong" id="notice-use-location">Use my location</button>
+          <button type="button" class="button" id="notice-dismiss">No thanks</button>
+        </div>
+        <p class="status" id="notice-status" role="status"></p>
       </section>
 
       <footer class="about-calendar">

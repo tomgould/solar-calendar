@@ -55,8 +55,9 @@ export function renderDayPanel(root: HTMLElement, { selected, today, pack, event
   root.innerHTML = `
     <div class="day-head">
       <div>
+        <p class="day-kind">Solar date</p>
         <h2 class="day-title" lang="${pack.lang}">${escapeHtml(solarLong(pack, date))}</h2>
-        <p class="day-greg">${gregorianLong(selected)}${selected === today ? '<span class="badge">Today</span>' : ''}</p>
+        <p class="day-greg"><span class="day-kind">Gregorian date</span> ${gregorianLong(selected)}${selected === today ? '<span class="badge">Today</span>' : ''}</p>
       </div>
       <button type="button" class="sheet-toggle" data-sheet-toggle aria-expanded="${open}" aria-controls="day-details">Details ${chevron('right')}</button>
     </div>

@@ -548,6 +548,12 @@ function wire(): void {
     dayPanel.classList.toggle('is-open', open);
     dayPanel.querySelector('[data-sheet-toggle]')?.setAttribute('aria-expanded', String(open));
   };
+  // Keep the page's last content clear of the sheet: padding equal to the folded sheet's height
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(() => {
+      if (!dayPanel.classList.contains('is-open')) document.documentElement.style.setProperty('--sheet-height', `${Math.ceil(dayPanel.offsetHeight)}px`);
+    }).observe(dayPanel);
+  }
   dayPanel.addEventListener('click', (event) => {
     if ((event.target as Element).closest('[data-sheet-toggle]')) openSheet(!dayPanel.classList.contains('is-open'));
   });
