@@ -307,10 +307,11 @@ button.kit-nav__link[aria-expanded='true'] { background: var(--rule); }
 .day-title { margin: 0; font: 800 1.75rem / 1.1 var(--font-display); letter-spacing: -0.02em; }
 /* The small label that says which calendar a date is from */
 .day-kind { margin: 0; color: var(--muted); font: 600 var(--ui-small) / 1.3 var(--font-ui); }
-.day-greg .day-kind { display: block; }
-.day-greg { margin: var(--space-1) 0 var(--space-3); color: var(--muted); }
-.day-date { white-space: nowrap; }
-.day-greg .badge { margin-left: var(--space-2); }
+.day-greg { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: var(--space-2); margin: var(--space-1) 0 var(--space-3); color: var(--muted); }
+/* The label and the Today badge share the first line; the date has the second to itself */
+.day-greg .day-kind { grid-area: 1 / 1; }
+.day-greg .badge { grid-area: 1 / 2; justify-self: start; }
+.day-date { grid-area: 2 / 1 / 3 / 3; white-space: nowrap; }
 .badge { padding: 1px 10px; border-radius: 999px; background: var(--button-fill); color: var(--button-ink); font: 600 var(--ui-small) / 1.5 var(--font-ui); }
 .facts { display: grid; gap: var(--space-2); margin: 0; }
 .facts div { padding-top: var(--space-2); border-top: 1px solid var(--rule); }
