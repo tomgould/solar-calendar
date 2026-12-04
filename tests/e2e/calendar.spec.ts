@@ -194,11 +194,9 @@ test('puts the calendar first on a phone, with readable dates and labelled lines
   await expect(notice.getByRole('button', { name: 'Use my location' })).toBeVisible();
   await expect(notice.getByRole('button', { name: 'No thanks' })).toBeVisible();
 
-  // The Gregorian date in a cell is 14 px, and the month strip names the month
+  // The Gregorian date in a cell is 14 px
   const fontSize = await page.locator('#grid-body .greg').nth(3).evaluate((element) => getComputedStyle(element).fontSize);
   expect(fontSize).toBe('14px');
-  await expect(page.locator('#strip-caption')).toBeVisible();
-  await expect(page.locator('#strip-caption')).toContainText('11: Mörsugur');
 
   // The day panel says which date is which
   const sheet = page.locator('#day-panel');

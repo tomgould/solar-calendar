@@ -219,9 +219,6 @@ button.kit-nav__link[aria-expanded='true'] { background: var(--rule); }
 .strip button[aria-current='true'] .label { color: var(--ink); font-weight: 700; }
 /* Today's month: underlined in the sun's colour */
 .strip button.is-today .label { text-decoration: underline 2px var(--sun); text-underline-offset: 4px; }
-/* Phones: the selected month's name, since the strip holds only numbers */
-.strip-caption { display: none; margin: calc(-1 * var(--space-2)) 0 var(--space-3); color: var(--ink); font: 600 var(--ui-size) / 1.3 var(--font-ui); }
-@media (max-width: 600px) { .strip-caption { display: block; } }
 /* Below 360 px, 13 in a row would be narrower than a 24 px target: two rows */
 @media (max-width: 359.98px) {
   .strip ol { flex-wrap: wrap; row-gap: var(--space-2); }
@@ -310,8 +307,9 @@ button.kit-nav__link[aria-expanded='true'] { background: var(--rule); }
 .day-title { margin: 0; font: 800 1.75rem / 1.1 var(--font-display); letter-spacing: -0.02em; }
 /* The small label that says which calendar a date is from */
 .day-kind { margin: 0; color: var(--muted); font: 600 var(--ui-small) / 1.3 var(--font-ui); }
-.day-greg .day-kind { margin-right: var(--space-1); }
+.day-greg .day-kind { display: block; }
 .day-greg { margin: var(--space-1) 0 var(--space-3); color: var(--muted); }
+.day-date { white-space: nowrap; }
 .day-greg .badge { margin-left: var(--space-2); }
 .badge { padding: 1px 10px; border-radius: 999px; background: var(--button-fill); color: var(--button-ink); font: 600 var(--ui-small) / 1.5 var(--font-ui); }
 .facts { display: grid; gap: var(--space-2); margin: 0; }
